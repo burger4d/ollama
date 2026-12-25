@@ -319,6 +319,22 @@ var integrationSpecs = []*IntegrationSpec{
 			URL: "https://qwen.ai/qwencode",
 		},
 	},
+	{
+		Name:        "vibe",
+		Runner:      &Vibe{},
+		Description: "Vibe is Mistral's unified AI agent",
+		Install: IntegrationInstallSpec{
+			CheckInstalled: func() bool {
+				_, err := (&Vibe{}).findPath()
+				return err == nil
+			},
+			EnsureInstalled: func() error {
+				_, err := ensureVibeInstalled()
+				return err
+			},
+			URL: "https://docs.mistral.ai/getting-started/quickstarts/vibe-code/install-cli",
+		},
+	},
 }
 
 var integrationSpecsByName map[string]*IntegrationSpec
